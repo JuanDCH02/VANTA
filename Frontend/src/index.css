@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+/* Design system VANTA — tema dark streetwear.
+   Tokens centralizados; los componentes no usan hex sueltos. */
+@theme {
+  --font-display: 'Anton', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Superficies del tema oscuro */
+  --color-base: #09090b; /* zinc-950 */
+  --color-surface: #18181b; /* zinc-900 */
+  --color-surface-elevated: #27272a; /* zinc-800 */
+
+  /* Acentos por slide del hero (también usados como acento de marca) */
+  --color-accent-orange: #ff6b35;
+  --color-accent-red: #e63946;
+  --color-accent-sand: #d9b99b;
+  --color-accent-pink: #ff2d78;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-zinc-100 font-sans antialiased;
+  }
+
+  /* Respeta la preferencia de movimiento reducido a nivel global */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
