@@ -19,10 +19,11 @@ app.get('/', (req, res) => {
   res.json({ message: 'API funcionando correctamente' });
 });
 
-app.use('/auth', authRoutes);
-app.use('/users', userRoutes);
-app.use('/categories', categoryRoutes);
-app.use('/products', productRoutes);
+// Todas las rutas cuelgan de /api (el frontend usa esa baseURL por defecto).
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
 
 connectDB().then(() => {
   app.listen(PORT, () => {

@@ -29,6 +29,7 @@ const SORT_OPTIONS: Record<string, Record<string, SortOrder>> = {
   precioAsc: { price: 1 },
   precioDesc: { price: -1 },
   vendidos: { salesCount: -1 },
+  vistos: { viewsCount: -1 }, // más visitados (sección de destacados de la Home)
 };
 
 // Deja en el objeto sólo las claves permitidas que vengan en el body.
@@ -60,7 +61,7 @@ const handleError = (res: Response, error: unknown) => {
 // GET /products
 // Listado público con filtros (talle, precio), búsqueda, orden y paginación.
 // Query params: talle, precioMin, precioMax, categoria, marca, tipo, destacados,
-// q (búsqueda por texto), orden (nuevos|precioAsc|precioDesc|vendidos),
+// q (búsqueda por texto), orden (nuevos|precioAsc|precioDesc|vendidos|vistos),
 // pagina, limite.
 export const listProducts = async (req: Request, res: Response) => {
   try {

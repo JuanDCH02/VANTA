@@ -421,7 +421,7 @@ const collection = {
     ]),
   ],
   variable: [
-    { key: 'base_url', value: 'http://localhost:3000' },
+    { key: 'base_url', value: 'http://localhost:3000/api' },
     { key: 'admin_email', value: 'admin@vanta.com' },
     { key: 'admin_password', value: 'Admin123!' },
     { key: 'customer_email', value: 'cliente@vanta.com' },

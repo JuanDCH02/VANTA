@@ -2,7 +2,25 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import User from './models/user.models.js';
 import Category from './models/category.models.js';
-import Product from './models/product.models.js';
+import Product, { type IProduct } from './models/product.models.js';
+
+// Campos que aportamos al crear un producto en el seed; el resto (slug,
+// métricas, isActive, timestamps) lo generan los defaults y los hooks.
+type ProductSeed = Pick<
+  IProduct,
+  | 'name'
+  | 'brand'
+  | 'model'
+  | 'description'
+  | 'category'
+  | 'type'
+  | 'price'
+  | 'discount'
+  | 'colors'
+  | 'images'
+  | 'variants'
+  | 'featured'
+>;
 
 dotenv.config();
 
@@ -58,7 +76,7 @@ const run = async () => {
     ['S', 'M', 'L', 'XL', 'XXL'].map((size) => ({ size, stock: stock[size] ?? 0 }));
 
   // --- Productos: variedad de precios, descuentos, talles y categorías ---
-  const products = [
+  const products: ProductSeed[] = [
     // Ropa > Remeras — sin descuento, precio bajo, un talle agotado (XXL)
     {
       name: 'Remera Oversize Negra',
